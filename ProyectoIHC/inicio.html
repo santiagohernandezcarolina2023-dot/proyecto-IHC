@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El mundo de Ángel - Juguetería</title>
+    <!-- Tipografías Quicksand y Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-top">
+            <a href="#sec-inicio" class="brand" onclick="irASeccion(event, 'sec-inicio')">
+                <img src="Imagenes_IHC/logo.png" alt="Logo El mundo de Ángel" class="brand-img" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <span class="brand-sub">El mundo de</span>
+                    <span class="brand-main">Ángel</span>
+                </div>
+            </a>
+
+            <div class="search-box">
+                <span class="search-label">Buscar</span>
+                <input type="text" id="buscador" placeholder="Buscar juguetes, edades o juegos de mesa..." onkeyup="filtrarProductos()">
+            </div>
+
+            <div class="header-actions">
+                <button class="cart-icon-btn" onclick="abrirVistaExterna('carrito')" title="Ver carrito de compras">
+                    <img src="Imagenes_IHC/carrito.png" alt="Carrito de compras" class="cart-img" onerror="this.style.display='none'">
+                    <span id="contador-carrito" class="cart-badge">0</span>
+                </button>
+                <div class="auth-header-btns" id="header-auth-controles">
+                    <button class="btn-yellow" onclick="abrirVistaExterna('login')">Iniciar Sesión</button>
+                    <button class="btn-yellow" onclick="abrirVistaExterna('registro')">Registrarse</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <ul class="nav-links container">
+                <li><a href="#sec-inicio" id="nav-inicio" class="active" onclick="irASeccion(event, 'sec-inicio')">INICIO</a></li>
+                <li><a href="#sec-ofertas" id="nav-ofertas" onclick="irASeccion(event, 'sec-ofertas')">OFERTAS Y NOVEDADES</a></li>
+                <li><a href="#sec-productos" id="nav-productos" onclick="irASeccion(event, 'sec-productos')">PRODUCTOS</a></li>
+                <li><a href="#sec-soporte" id="nav-soporte" onclick="irASeccion(event, 'sec-soporte')">SOPORTE Y CONTACTO</a></li>
+                <li><a href="#" id="nav-autenticacion" onclick="abrirVistaExterna('autenticacion')">MI PERFIL</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container main-content">
+
+        <div id="vista-inicio" class="vista activa">
+
+            <!-- SECCIÓN 1: INICIO -->
+            <section id="sec-inicio" class="scroll-section">
+                <div class="hero-banner">
+                    <div class="hero-overlay">
+                        <span class="slogan-pill">¡La diversión comienza aquí!</span>
+                        <button class="btn-primary" onclick="irASeccion(event, 'sec-productos')">Productos</button>
+                    </div>
+                </div>
+
+                <!-- Rangos de Edad -->
+                <div class="section-block">
+                    <h2 class="section-heading">Explora por rango de edad</h2>
+                    <div class="age-cards">
+                        <div class="age-item age-etapa-1" onclick="filtrarPorEdad('0-3')">
+                            <span class="age-tag">Etapa 1</span>
+                            <h3>0 - 3 años</h3>
+                            <p>Estimulación temprana y primera infancia</p>
+                        </div>
+                        <div class="age-item age-etapa-2" onclick="filtrarPorEdad('4-8')">
+                            <span class="age-tag">Etapa 2</span>
+                            <h3>4 - 8 años</h3>
+                            <p>Creatividad, manualidades y juego activo</p>
+                        </div>
+                        <div class="age-item age-etapa-3" onclick="filtrarPorEdad('9+')">
+                            <span class="age-tag">Etapa 3</span>
+                            <h3>9+ años</h3>
+                            <p>Juegos de mesa, retos y colección</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-vision-grid">
+                    <div class="mv-column">
+                        <h2>Misión</h2>
+                        <div class="mv-card">
+                            <p>Ofrecer juguetes educativos, juegos de mesa y piezas de colección de calidad en una tienda en línea clara y confiable, acompañando el crecimiento y la diversión de cada familia.</p>
+                        </div>
+                    </div>
+                    <div class="mv-column">
+                        <h2>Visión</h2>
+                        <div class="mv-card">
+                            <p>Construir una comunidad donde jugar, aprender y coleccionar sean parte de los mejores momentos en familia.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-ofertas" class="scroll-section">
+                <h2 class="page-title">Ofertas y Novedades</h2>
+                <div class="promo-split">
+                    <div class="promo-text">
+                        <span class="tag-accent">Novedad Familiar</span>
+                        <h2>¿Te gustaría jugar con toda tu familia?</h2>
+                        <p>Descubre nuestros juegos de mesa más populares para tardes llenas de risas y estrategia.</p>
+                        <button class="btn-yellow-outline" onclick="irASeccion(event, 'sec-productos')">Juegos de mesa</button>
+                    </div>
+                    <div class="promo-product-box">
+                        <div class="promo-card">
+                            <span class="badge-offer">Destacado</span>
+                            <h3>Polilla Tramposa</h3>
+                            <img src="Imagenes_IHC/polilla.jpg" alt="Juego de cartas Polilla Tramposa" class="promo-img">
+                            <p>Un divertido juego de cartas donde las reglas cambian en cada turno. Ideal para jugar en familia.</p>
+                            <p class="price">$349.00 MXN</p>
+                            <button class="btn-yellow" onclick="agregarAlCarrito('Polilla Tramposa', 349)">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-productos" class="scroll-section">
+                <h2 class="page-title">Productos</h2>
+                <div class="filtros-edad">
+                    <button class="filtro-edad activo" data-filtro="todos" onclick="filtrarPorEdad('todos')">Todos</button>
+                    <button class="filtro-edad" data-filtro="0-3" onclick="filtrarPorEdad('0-3')">0 - 3 años</button>
+                    <button class="filtro-edad" data-filtro="4-8" onclick="filtrarPorEdad('4-8')">4 - 8 años</button>
+                    <button class="filtro-edad" data-filtro="9+" onclick="filtrarPorEdad('9+')">9+ años</button>
+                </div>
+                <p id="sin-resultados" style="display: none;">No encontramos juguetes con ese filtro.</p>
+                <div class="products-grid" id="lista-productos">
+                    <!-- Producto 1 -->
+                    <article class="product-card" data-edad="4-8 9+" data-nombre="monopoly juego de mesa">
+                        <h3>Monopoly - Juego de mesa</h3>
+                        <img src="Imagenes_IHC/monopoly.webp" alt="Juego de mesa Monopoly" class="product-img">
+                        <p class="product-desc">El clásico juego familiar de compra, venta y negociación de propiedades. Para 2 a 6 jugadores (8+ años).</p>
+                        <p class="product-price">$599.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Monopoly - Juego de mesa', 599)">Agregar al carrito</button>
+                    </article>
+
+                    <article class="product-card" data-edad="0-3" data-nombre="primer osito fisher price">
+                        <h3>Primer osito Fisher Price</h3>
+                        <img src="Imagenes_IHC/osito.webp" alt="Primer osito Fisher Price" class="product-img">
+                        <p class="product-desc">Es un peluche sensorial diseñado para recién nacidos que brinda consuelo, seguridad y estimulación temprana.</p>
+                        <p class="product-price">$199.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Primer osito Fisher Price', 199)">Agregar al carrito</button>
+                    </article>
+
+                    <article class="product-card" data-edad="4-8 9+" data-nombre="kit slime diy">
+                        <h3>Kit Slime DIY</h3>
+                        <img src="Imagenes_IHC/slime.jpg" alt="Kit Slime DIY" class="product-img">
+                        <p class="product-desc">Set de manualidades para crear y personalizar tu propio slime. Para niños de (6+ años).</p>
+                        <p class="product-price">$498.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Kit Slime DIY', 498)">Agregar al carrito</button>
+                    </article>
+
+                    <!-- Producto 4: MiniBrands -->
+                    <article class="product-card" data-edad="4-8 9+" data-nombre="minibrands mini brands coleccionables">
+                        <h3>MiniBrands - Coleccionables</h3>
+                        <img src="Imagenes_IHC/minibrands.webp" alt="Coleccionables MiniBrands" class="product-img">
+                        <p class="product-desc">Cápsulas sorpresa con réplicas en miniatura para coleccionar, intercambiar y jugar. Ideal para niños de 5+ años.</p>
+                        <p class="product-price">$249.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('MiniBrands - Coleccionables', 249)">Agregar al carrito</button>
+                    </article>
+
+                    <!-- Producto 5: Play-Doh -->
+                    <article class="product-card" data-edad="4-8" data-nombre="playdoh play-doh plastilina moldear">
+                        <h3>Play-Doh - Set de plastilina</h3>
+                        <img src="Imagenes_IHC/playdoh.webp" alt="Set de plastilina Play-Doh" class="product-img">
+                        <p class="product-desc">Masa moldeable suave y colorida para crear figuras, imaginar historias y desarrollar la motricidad. Para 3+ años.</p>
+                        <p class="product-price">$179.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Play-Doh - Set de plastilina', 179)">Agregar al carrito</button>
+                    </article>
+
+                    <article class="product-card" data-edad="4-8 9+" data-nombre="jenga juego de mesa bloques equilibrio">
+                        <h3>Jenga - Juego de destreza</h3>
+                        <img src="Imagenes_IHC/jenga.webp" alt="Juego de destreza Jenga" class="product-img">
+                        <p class="product-desc">Clásico reto de pulso y estrategia retirando y apilando bloques sin derribar la torre. Ideal para reuniones familiares (6+ años).</p>
+                        <p class="product-price">$389.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Jenga - Juego de destreza', 389)">Agregar al carrito</button>
+                    </article>
+
+                    <!-- Producto 7: Barbie -->
+                    <article class="product-card" data-edad="4-8" data-nombre="barbie muneca moda accesorios">
+                        <h3>Barbie - Muñeca clásica</h3>
+                        <img src="Imagenes_IHC/barbie.webp" alt="Muñeca Barbie clásica" class="product-img">
+                        <p class="product-desc">Muñeca articulada con atuendo y accesorios para crear miles de aventuras y juegos de rol. Recomendada para 3+ años.</p>
+                        <p class="product-price">$329.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Barbie - Muñeca clásica', 329)">Agregar al carrito</button>
+                    </article>
+
+                    <article class="product-card" data-edad="0-3" data-nombre="torres de colores de bebe apilable estimulacion">
+                        <h3>Torres de colores de bebé</h3>
+                        <img src="Imagenes_IHC/torres.webp" alt="Torres de colores apilables para bebé" class="product-img">
+                        <p class="product-desc">Aros y piezas apilables de colores vivos pensadas para la coordinación, el agarre y la estimulación temprana. Desde 0 - 3 años.</p>
+                        <p class="product-price">$159.00 MXN</p>
+                        <button class="btn-yellow btn-card" onclick="agregarAlCarrito('Torres de colores de bebé', 159)">Agregar al carrito</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: SOPORTE Y CONTACTO -->
+            <section id="sec-soporte" class="scroll-section">
+                <h2 class="page-title">Soporte y contacto</h2>
+                <div class="support-grid">
+                    <form class="support-form" id="form-contacto" onsubmit="enviarMensaje(event)">
+                        <div class="label-row">
+                            <label for="con-nombre">Nombre</label><span>Obligatorio</span>
+                        </div>
+                        <input type="text" id="con-nombre" name="nombre" required>
+
+                        <div class="label-row">
+                            <label for="con-correo">Correo electrónico</label><span>Obligatorio</span>
+                        </div>
+                        <input type="email" id="con-correo" name="email" required>
+
+                        <div class="label-row">
+                            <label for="con-telefono">Teléfono</label><span>Opcional</span>
+                        </div>
+                        <input type="tel" id="con-telefono" name="telefono">
+
+                        <div class="label-row">
+                            <label for="con-mensaje">Mensaje</label><span>Obligatorio</span>
+                        </div>
+                        <textarea id="con-mensaje" name="mensaje" rows="4" required></textarea>
+
+                        <button type="submit" class="btn-primary btn-full">Enviar mensaje</button>
+                    </form>
+
+                    <div class="support-info-col">
+                        <h3>¡Estamos aquí para ayudarte!</h3>
+                        <div class="contact-card">
+                            <div class="contact-badge">TEL</div>
+                            <div>
+                                <p class="contact-title">Llámanos</p>
+                                <p>+52 899-000-0000</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-badge">MAIL</div>
+                            <div>
+                                <p class="contact-title">Escríbenos</p>
+                                <p>elmundodeangel@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <button class="btn-outline-teal btn-full" onclick="irASeccion(event, 'sec-faq')">Ver Preguntas Frecuentes (FAQ)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-faq" class="scroll-section">
+                <h2 class="page-title">Preguntas Frecuentes</h2>
+                <div class="faq-container">
+                    <details class="faq-item" open>
+                        <summary>¿Cómo puedo elegir el juguete adecuado según la edad?</summary>
+                        <p>En la sección de Inicio y en cada tarjeta de producto indicamos el rango de edad recomendado (0-3 años, 4-8 años y 9+ años) para garantizar seguridad y entretenimiento adecuado.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Cuáles son las formas de pago aceptadas?</summary>
+                        <p>Aceptamos pagos seguros con tarjetas de crédito y débito Visa, Mastercard, así como cuentas de PayPal.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Cuánto tarda en llegar mi pedido?</summary>
+                        <p>Realizamos envíos nacionales con un tiempo estimado de entrega de 2 a 5 días hábiles. Puedes revisar el estado de tu orden en la pestaña de Mi Perfil.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>¿Los juguetes cuentan con garantía?</summary>
+                        <p>Sí, todos nuestros productos son originales y cuentan con garantía de 30 días por defectos de fábrica.</p>
+                    </details>
+                </div>
+            </section>
+
+        </div>
+
+        <section id="vista-registro" class="vista">
+            <div class="top-back-bar">
+                <button class="btn-outline-teal" onclick="irASeccion(event, 'sec-inicio')">Volver a la tienda</button>
+            </div>
+            <div class="form-centered-box">
+                <h2>Registrarme</h2>
+                <form id="form-registro" onsubmit="registrarUsuario(event)">
+                    <label for="reg-nombre">Nombre:</label>
+                    <input type="text" id="reg-nombre" required placeholder="Ingresa tu nombre completo">
+
+                    <label for="reg-correo">Correo electrónico:</label>
+                    <input type="email" id="reg-correo" required placeholder="ejemplo@correo.com">
+
+                    <label for="reg-telefono">Teléfono:</label>
+                    <input type="tel" id="reg-telefono" placeholder="899-000-0000">
+
+                    <label for="reg-direccion">Dirección:</label>
+                    <input type="text" id="reg-direccion" placeholder="Calle, número, colonia">
+
+                    <label for="reg-password">Contraseña:</label>
+                    <input type="password" id="reg-password" required minlength="4" placeholder="********">
+
+                    <label for="reg-confirmar">Confirmar contraseña:</label>
+                    <input type="password" id="reg-confirmar" required minlength="4" placeholder="********">
+
+                    <button type="submit" class="btn-blue-submit">Registrar</button>
+                </form>
+                <p class="form-switch">¿Ya tienes una cuenta? <a href="#" onclick="abrirVistaExterna('login')">Inicia sesión</a></p>
+            </div>
+        </section>
+        <section id="vista-login" class="vista">
+            <div class="top-back-bar">
+                <button class="btn-outline-teal" onclick="irASeccion(event, 'sec-inicio')">Volver a la tienda</button>
+            </div>
+            <div class="form-centered-box">
+                <h2>Iniciar Sesión</h2>
+                <form id="form-login" onsubmit="iniciarSesion(event)">
+                    <label for="login-correo">Correo electrónico:</label>
+                    <input type="email" id="login-correo" required placeholder="ejemplo@correo.com">
+
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" required placeholder="********">
+
+                    <button type="submit" class="btn-blue-submit">Entrar</button>
+                </form>
+                <p class="form-switch">¿Aún no tienes cuenta? <a href="#" onclick="abrirVistaExterna('registro')">Regístrate aquí</a></p>
+            </div>
+        </section>
+        <section id="vista-carrito" class="vista">
+            <div class="top-back-bar">
+                <button class="btn-outline-teal" onclick="irASeccion(event, 'sec-productos')">Seguir viendo juguetes</button>
+            </div>
+            <h2 class="page-title">Carrito de Compras</h2>
+            <div class="cart-layout">
+                <div class="cart-items-box">
+                    <div id="carrito-lista">
+                        <div class="empty-cart-box">
+                            <img src="Imagenes_IHC/carrito.png" alt="Carrito vacío" class="empty-cart-img" onerror="this.style.display='none'">
+                            <p class="empty-msg">Tu carrito está vacío. Agrega juguetes desde la sección de Productos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary-box">
+                    <h3>Resumen del Pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="carrito-subtotal">$0.00 MXN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío nacional:</span>
+                        <span>$99.00 MXN</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total-row">
+                        <span>Total a pagar:</span>
+                        <span id="carrito-total">$0.00 MXN</span>
+                    </div>
+                    <button class="btn-primary btn-full" onclick="finalizarCompra()">Proceder al pago</button>
+                    <button class="btn-outline-teal btn-full" style="margin-top: 10px;" onclick="irASeccion(event, 'sec-productos')">Seguir comprando</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-autenticacion" class="vista">
+            <div class="top-back-bar">
+                <button class="btn-outline-teal" onclick="irASeccion(event, 'sec-inicio')">Volver a la tienda</button>
+            </div>
+            <h2 class="page-title">Mi Perfil e Historial</h2>
+            <div id="perfil-contenido" class="auth-dashboard"></div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="container footer-columns">
+            <div>
+                <h4>Sobre nosotros</h4>
+                <ul>
+                    <li><a href="#sec-inicio" onclick="irASeccion(event, 'sec-inicio')">¿Quiénes somos? (Misión y Visión)</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Tienda en línea</h4>
+                <ul>
+                    <li><a href="#sec-faq" onclick="irASeccion(event, 'sec-faq')">Preguntas frecuentes</a></li>
+                    <li><a href="#sec-soporte" onclick="irASeccion(event, 'sec-soporte')">Contáctanos</a></li>
+                    <li><a href="#sec-faq" onclick="irASeccion(event, 'sec-faq')">Políticas de envío</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Síguenos</h4>
+                <p class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <span>|</span>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                </p>
+                <h4 style="margin-top: 15px;">Formas de pago</h4>
+                <p class="payment-icons">PayPal &bull; VISA &bull; Mastercard</p>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <p>Copyright &copy; - El mundo de Ángel - Todos los derechos reservados</p>
+        </div>
+    </footer>
+    <script>
+        const CLAVE_USUARIOS = 'mundoAngel_usuarios';
+        const CLAVE_SESION = 'mundoAngel_sesionActiva';
+        const CLAVE_PEDIDOS = 'mundoAngel_pedidos';
+
+        let carrito = [];
+
+        function obtenerUsuarios() {
+            return JSON.parse(localStorage.getItem(CLAVE_USUARIOS) || '[]');
+        }
+
+        function guardarUsuarios(lista) {
+            localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(lista));
+        }
+
+        function obtenerSesion() {
+            return JSON.parse(localStorage.getItem(CLAVE_SESION) || 'null');
+        }
+
+        function guardarSesion(usuario) {
+            if (usuario) {
+                localStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
+            } else {
+                localStorage.removeItem(CLAVE_SESION);
+            }
+            actualizarCabeceraAuth();
+            renderizarPerfilYPedidos();
+        }
+
+        function obtenerPedidos() {
+            return JSON.parse(localStorage.getItem(CLAVE_PEDIDOS) || '[]');
+        }
+
+        function guardarPedidos(lista) {
+            localStorage.setItem(CLAVE_PEDIDOS, JSON.stringify(lista));
+        }
+
+        function actualizarCabeceraAuth() {
+            const sesion = obtenerSesion();
+            const contenedor = document.getElementById('header-auth-controles');
+            if (!contenedor) return;
+
+            if (sesion) {
+                const primerNombre = sesion.nombre.trim().split(/\s+/)[0];
+                contenedor.innerHTML = `
+                    <span class="user-greeting">Hola, ${escaparHTML(primerNombre)}</span>
+                    <button class="btn-outline-small" onclick="cerrarSesion()">Cerrar sesión</button>
+                `;
+            } else {
+                contenedor.innerHTML = `
+                    <button class="btn-yellow" onclick="abrirVistaExterna('login')">Iniciar Sesión</button>
+                    <button class="btn-yellow" onclick="abrirVistaExterna('registro')">Registrarse</button>
+                `;
+            }
+        }
+
+        function registrarUsuario(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const correo = document.getElementById('reg-correo').value.trim().toLowerCase();
+            const telefono = document.getElementById('reg-telefono').value.trim() || 'No registrado';
+            const direccion = document.getElementById('reg-direccion').value.trim() || 'No registrada';
+            const password = document.getElementById('reg-password').value;
+            const confirmar = document.getElementById('reg-confirmar').value;
+
+            if (password !== confirmar) {
+                alert('Las contraseñas no coinciden.');
+                return;
+            }
+
+            const usuarios = obtenerUsuarios();
+            if (usuarios.some(u => u.correo === correo)) {
+                alert('Ya existe una cuenta registrada con ese correo electrónico.');
+                return;
+            }
+
+            const nuevoUsuario = { nombre, correo, telefono, direccion, password };
+            usuarios.push(nuevoUsuario);
+            guardarUsuarios(usuarios);
+            guardarSesion(nuevoUsuario);
+
+            document.getElementById('form-registro').reset();
+            alert('¡Cuenta creada con éxito! Bienvenido/a, ' + nombre + '.');
+            abrirVistaExterna('autenticacion');
+        }
+
+        function iniciarSesion(event) {
+            event.preventDefault();
+            const correo = document.getElementById('login-correo').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            const usuarios = obtenerUsuarios();
+            const encontrado = usuarios.find(u => u.correo === correo && u.password === password);
+
+            if (!encontrado) {
+                alert('Correo o contraseña incorrectos. Si aún no tienes cuenta, regístrate primero.');
+                return;
+            }
+
+            guardarSesion(encontrado);
+            document.getElementById('form-login').reset();
+            alert('¡Hola de nuevo, ' + encontrado.nombre + '!');
+            abrirVistaExterna('autenticacion');
+        }
+
+        function cerrarSesion() {
+            guardarSesion(null);
+            alert('Sesión cerrada.');
+            irASeccion(null, 'sec-inicio');
+        }
+
+        function editarDatosUsuario() {
+            const sesion = obtenerSesion();
+            if (!sesion) return;
+
+            const nuevaDireccion = prompt('Nueva dirección de envío:', sesion.direccion);
+            if (nuevaDireccion === null) return;
+
+            const nuevoTelefono = prompt('Nuevo teléfono:', sesion.telefono);
+            if (nuevoTelefono === null) return;
+
+            const direccionLimpia = nuevaDireccion.trim() || sesion.direccion;
+            const telefonoLimpio = nuevoTelefono.trim() || sesion.telefono;
+
+            const usuarios = obtenerUsuarios().map(u => {
+                if (u.correo === sesion.correo) {
+                    return { ...u, direccion: direccionLimpia, telefono: telefonoLimpio };
+                }
+                return u;
+            });
+
+            const sesionActualizada = { ...sesion, direccion: direccionLimpia, telefono: telefonoLimpio };
+            guardarUsuarios(usuarios);
+            guardarSesion(sesionActualizada);
+            alert('Datos actualizados.');
+        }
+
+        function renderizarPerfilYPedidos() {
+            const contenedor = document.getElementById('perfil-contenido');
+            if (!contenedor) return;
+
+            const sesion = obtenerSesion();
+
+            if (!sesion) {
+                contenedor.innerHTML = `
+                    <div class="profile-card" style="grid-column: 1 / -1; text-align: center;">
+                        <h3>Aún no has iniciado sesión</h3>
+                        <p style="margin: 12px 0;">Regístrate o inicia sesión para ver tu perfil con tu nombre y consultar tus pedidos.</p>
+                        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                            <button class="btn-yellow" onclick="abrirVistaExterna('login')">Iniciar Sesión</button>
+                            <button class="btn-primary" onclick="abrirVistaExterna('registro')">Registrarse</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const pedidosUsuario = obtenerPedidos().filter(p => p.correoUsuario === sesion.correo);
+
+            let filasPedidos = '';
+            if (pedidosUsuario.length === 0) {
+                filasPedidos = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Aún no tienes pedidos realizados. ¡Agrega juguetes al carrito!</td>
+                    </tr>
+                `;
+            } else {
+                filasPedidos = pedidosUsuario.map(pedido => {
+                    const detalleItems = pedido.items
+                        .map(i => `${escaparHTML(i.nombre)} (x${i.cantidad})`)
+                        .join(', ');
+                    return `
+                        <tr>
+                            <td><strong>${escaparHTML(pedido.folio)}</strong></td>
+                            <td>${escaparHTML(pedido.fecha)}</td>
+                            <td>${detalleItems}</td>
+                            <td>$${pedido.total.toLocaleString('es-MX')}.00 MXN</td>
+                            <td><span class="status-pending">${escaparHTML(pedido.estado)}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            contenedor.innerHTML = `
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-badge">USER</div>
+                        <h3>¡Hola, ${escaparHTML(sesion.nombre)}!</h3>
+                    </div>
+                    <div class="profile-info">
+                        <p><strong>Nombre completo:</strong> ${escaparHTML(sesion.nombre)}</p>
+                        <p><strong>Correo:</strong> ${escaparHTML(sesion.correo)}</p>
+                        <p><strong>Dirección registrada:</strong> ${escaparHTML(sesion.direccion)}</p>
+                        <p><strong>Teléfono:</strong> ${escaparHTML(sesion.telefono)}</p>
+                    </div>
+                    <button class="btn-outline-teal" onclick="editarDatosUsuario()">Editar perfil</button>
+                </div>
+
+                <div class="orders-card">
+                    <h3>Pedidos de ${escaparHTML(sesion.nombre)}</h3>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Fecha</th>
+                                <th>Productos</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filasPedidos}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function irASeccion(event, idSeccion) {
+            if (event) event.preventDefault();
+
+            document.querySelectorAll('.vista').forEach(v => v.classList.remove('activa'));
+            document.getElementById('vista-inicio').classList.add('activa');
+
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const mapNav = {
+                'sec-inicio': 'nav-inicio',
+                'sec-ofertas': 'nav-ofertas',
+                'sec-productos': 'nav-productos',
+                'sec-soporte': 'nav-soporte',
+                'sec-faq': 'nav-soporte'
+            };
+            const navEl = document.getElementById(mapNav[idSeccion]);
+            if (navEl) navEl.classList.add('active');
+
+            const seccion = document.getElementById(idSeccion);
+            if (seccion) {
+                seccion.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function abrirVistaExterna(nombreVista) {
+            document.querySelectorAll('.vista').forEach(v => v.classList.remove('activa'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+            const vistaActiva = document.getElementById('vista-' + nombreVista);
+            if (vistaActiva) vistaActiva.classList.add('activa');
+
+            if (nombreVista === 'autenticacion') {
+                document.getElementById('nav-autenticacion').classList.add('active');
+                renderizarPerfilYPedidos();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            const existente = carrito.find(item => item.nombre === nombre);
+            if (existente) {
+                existente.cantidad++;
+            } else {
+                carrito.push({ nombre, precio, cantidad: 1 });
+            }
+            actualizarCarritoUI();
+            alert('Se agregó "' + nombre + '" al carrito.');
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            document.getElementById('contador-carrito').textContent = totalItems;
+
+            const lista = document.getElementById('carrito-lista');
+            if (carrito.length === 0) {
+                lista.innerHTML = `
+                    <div class="empty-cart-box">
+                        <img src="Imagenes_IHC/carrito.png" alt="Carrito vacío" class="empty-cart-img" onerror="this.style.display='none'">
+                        <p class="empty-msg">Tu carrito está vacío. Agrega juguetes desde la sección de Productos.</p>
+                    </div>
+                `;
+                document.getElementById('carrito-subtotal').textContent = '$0.00 MXN';
+                document.getElementById('carrito-total').textContent = '$0.00 MXN';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            carrito.forEach((item, index) => {
+                const subItem = item.precio * item.cantidad;
+                subtotal += subItem;
+                html += `
+                    <div class="cart-row">
+                        <div>
+                            <strong>${escaparHTML(item.nombre)}</strong>
+                            <p>$${item.precio}.00 MXN x ${item.cantidad}</p>
+                        </div>
+                        <div class="cart-row-right">
+                            <span>$${subItem}.00 MXN</span>
+                            <button class="btn-remove" onclick="eliminarDelCarrito(${index})">Quitar</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            lista.innerHTML = html;
+            document.getElementById('carrito-subtotal').textContent = '$' + subtotal + '.00 MXN';
+            document.getElementById('carrito-total').textContent = '$' + (subtotal + 99) + '.00 MXN';
+        }
+
+        function finalizarCompra() {
+            if (carrito.length === 0) {
+                alert('Agrega al menos un juguete antes de proceder al pago.');
+                return;
+            }
+
+            const sesion = obtenerSesion();
+            if (!sesion) {
+                alert('Inicia sesión o regístrate para guardar tu pedido a tu nombre.');
+                abrirVistaExterna('login');
+                return;
+            }
+
+            const subtotal = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+            const total = subtotal + 99;
+            const fechaHoy = new Date().toLocaleDateString('es-MX');
+            const folio = '#PED-' + Math.floor(1000 + Math.random() * 9000);
+
+            const pedidos = obtenerPedidos();
+            pedidos.unshift({
+                folio,
+                fecha: fechaHoy,
+                correoUsuario: sesion.correo,
+                nombreUsuario: sesion.nombre,
+                items: carrito.map(i => ({ ...i })),
+                total,
+                estado: 'En preparación'
+            });
+            guardarPedidos(pedidos);
+
+            carrito = [];
+            actualizarCarritoUI();
+            alert('¡Pedido ' + folio + ' confirmado a nombre de ' + sesion.nombre + '!');
+            abrirVistaExterna('autenticacion');
+        }
+
+        const CORREO_DESTINO = 'santiagohernandez.carolina.2023@gmail.com';
+        let edadSeleccionada = 'todos';
+
+        function filtrarProductos() {
+            const texto = document.getElementById('buscador').value.toLowerCase();
+            if (texto.length > 0) irASeccion(null, 'sec-productos');
+            aplicarFiltros();
+        }
+
+        function filtrarPorEdad(edad) {
+            edadSeleccionada = edad;
+            document.getElementById('buscador').value = '';
+            document.querySelectorAll('.filtro-edad').forEach(boton => {
+                boton.classList.toggle('activo', boton.dataset.filtro === edad);
+            });
+            aplicarFiltros();
+            irASeccion(null, 'sec-productos');
+        }
+
+        function aplicarFiltros() {
+            const texto = document.getElementById('buscador').value.toLowerCase();
+            let visibles = 0;
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const coincideTexto = card.dataset.nombre.includes(texto);
+                const coincideEdad = edadSeleccionada === 'todos' ||
+                    card.dataset.edad.split(' ').includes(edadSeleccionada);
+                const mostrar = coincideTexto && coincideEdad;
+                card.style.display = mostrar ? '' : 'none';
+                if (mostrar) visibles++;
+            });
+
+            document.getElementById('sin-resultados').style.display = visibles ? 'none' : 'block';
+        }
+
+        async function enviarMensaje(event) {
+            event.preventDefault();
+            const formulario = event.target;
+            const boton = formulario.querySelector('button[type="submit"]');
+            const datos = Object.fromEntries(new FormData(formulario));
+            datos._subject = 'Nuevo mensaje desde El mundo de Ángel';
+
+            boton.disabled = true;
+            boton.textContent = 'Enviando...';
+
+            try {
+                const respuesta = await fetch('https://formsubmit.co/ajax/' + CORREO_DESTINO, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+                const resultado = await respuesta.json();
+                if (!respuesta.ok || String(resultado.success) !== 'true') {
+                    throw new Error(resultado.message);
+                }
+                alert('Mensaje enviado. Nos pondremos en contacto pronto.');
+                formulario.reset();
+            } catch (error) {
+                alert('No se pudo enviar el mensaje. ' + (error.message || 'Intenta de nuevo.'));
+            } finally {
+                boton.disabled = false;
+                boton.textContent = 'Enviar mensaje';
+            }
+        }
+
+        function escaparHTML(texto) {
+            return String(texto)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        actualizarCabeceraAuth();
+        renderizarPerfilYPedidos();
+    </script>
+
+</body>
+</html>
